@@ -1,0 +1,305 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	width: 100vw;
+	height: 100vh;
+	background: #000;
+	color: white;
+	font-family: 'Georgia', serif;
+	overflow-x: hidden;
+}
+
+.pizza-carousel {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+/* Ingrédients flottants */
+.floating-ingredients {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.ingredient {
+	position: absolute;
+	width: 400px;
+	height: 400px;
+	object-fit: contain;
+	opacity: 0.7;
+}
+
+.slidein {
+	animation: SlideIn 0.5s ease-in-out;
+}
+
+@keyframes SlideIn {
+	from { transform: translateY(-100vh); }
+	to { transform: translateY(0); }
+}
+
+.slideout {
+	animation: SlideOut 0.5s ease-in-out forwards;
+}
+
+@keyframes SlideOut {
+	from { transform: translateY(0); }
+	to { transform: translateY(-100vh); }
+}
+
+.main-content {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: auto;
+	padding: 40px;
+}
+
+/* Info pizza */
+.pizza-info {
+	text-align: center;
+	margin-bottom: 60px;
+}
+
+.pizza-title {
+	font-size: 48px;
+	font-weight: normal;
+	margin-bottom: 20px;
+	font-style: italic;
+}
+
+.pizza-description {
+	max-width: 600px;
+	margin: 0 auto;
+	line-height: 1.8;
+	font-size: 16px;
+	opacity: 0.75;
+}
+
+.fadein {
+	animation: FadeIn 0.5s ease-in-out;
+}
+
+@keyframes FadeIn {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+		}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+		}
+	}
+	
+.fadeout {
+	animation: FadeOut 0.5s ease-in-out forwards;
+}
+
+@keyframes FadeOut {
+	from {
+		opacity: 1;
+		transform: translateX(0);
+		}
+	to {
+		opacity: 0;
+		transform: translateX(20px);
+		}
+	}
+
+/* Section pizza */
+.pizza-section {
+	position: relative;
+	width: 600px;
+	height: 600px;
+	margin: 0 auto;
+}
+
+/* Cercle de fond blanc */
+.pizza-circle-bg {
+	position: absolute;
+	top: 64%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 680px;
+	height: 680px;
+	border-radius: 50%;
+	background: white;
+	z-index: 1;
+	clip-path: polygon(
+		100% 50%,           /* milieu droit */
+		0% 50%,           /* milieu gauche */
+		0% 0%,         /* haut gauche */
+		100% 0%            /* haut droit */
+	);
+}
+
+/* Pizza container */
+.pizza-container {
+	position: absolute;
+	top: 64%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 650px;
+	height: 650px;
+	border-radius: 50%;
+	overflow: hidden;
+	z-index: 2;
+	clip-path: polygon(
+		100% 50%,           
+		0% 50%,           
+		0% 0%,         
+		100% 0%            
+	);
+}
+
+.pizza-image {
+	width: 650px;
+	height: 650px;
+	object-fit: contain;
+}
+
+.rotatein {
+	animation: RotateIn 0.5s ease-in-out;
+}
+
+@keyframes RotateIn {
+	0% {
+		transform: rotateZ(-180deg);
+		}
+	33% {
+		transform: rotateZ(0);
+		}
+	67% {
+		transform: rotateZ(-180deg);
+		}
+	100% {
+		transform: rotateZ(0);
+		}
+	}
+	
+.rotateout {
+	animation: RotateOut 0.5s ease-in-out forwards;
+}
+
+@keyframes RotateOut {
+	0% {
+		transform: rotateZ(0deg);
+		}
+	33% {
+		transform: rotateZ(180deg);
+		}
+	67% {
+		transform: rotateZ(0);
+		}
+	100% {
+		transform: rotateZ(180deg);
+		}
+	}
+
+/* Menu circulaire */
+.menu-circle {
+	position: absolute;
+	top: -25%;
+	left: -35%;
+	z-index: 3;
+}
+
+.menu-item {
+	font-size: 15px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	fill: rgba(255, 255, 255, 0.6);
+	cursor: pointer;
+	transition: all 0.3s;
+}
+
+.menu-item:hover {
+	fill: white;
+	font-size: 16px;
+}
+
+.selected {
+	fill: white;
+	font-size: 16px;
+}
+
+.lines {
+	width: 100vw;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	bottom: 25%;
+	gap: 30px;
+}
+
+.small-line {
+	width: 40%;
+	height: 1px;
+	background: white;
+}
+
+.big-line {
+	width: 25%;
+	height: 5px;
+	background: white;
+}
+
+.footer {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	display: flex;
+}
+
+.content {
+	gap: 40px;
+	width: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.left .content {
+	border-right: 1px solid white;
+}
+
+.contact {
+	max-width: 350px;
+	text-align: center;
+}
+
+.logo {
+	width: 200px;
+	height: 200px;
+	object-fit: contain;
+}
+
+.brand {
+	max-width: 100px;
+	font-style: italic;
+}
+
+.double-lines {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	position: absolute;
+	bottom: -5%;
+	gap: 10px;
+}
+
+.line {
+	width: 80%;
+	height: 1px;
+	background: white;
+}

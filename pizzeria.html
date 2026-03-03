@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	
+	<meta charset="UTF-8">
+	<title>Pizzeria</title>
+	<meta name="description" content="Ceci est mon site Pizzeria avec transition animées"/>
+	<link rel="stylesheet" type="text/css" href="pizzeria.css"/>
+	<link rel="icon" type="image/png" href="images/pizza.png"/>
+	
+</head>
+
+<body>
+	
+	<div class="pizza-carousel">
+		
+		<!-- Ingrédients flottants (arrière-plan) -->
+		<div class="floating-ingredients">
+			<img src="images/pizza1-1.png" class="ingredient slidein" style="top: 0%; left: 0%;">
+			<img src="images/pizza1-1.png" class="ingredient slidein" style="top: 0%; right: 0%;">
+		</div>
+
+		<!-- Container principal -->
+		<div class="main-content">
+			
+			<!-- Titre et description -->
+			<div class="pizza-info">
+				<h1 class="pizza-title fadein">Classic Pepperoni Pizza</h1>
+				<p class="pizza-description fadein">
+					A timeless favorite with crispy pepperoni, mozzarella, and a rich tomato base. Perfectly baked with a hint of spice and irresistible flavor in every slice.
+				</p>
+			</div>
+
+			<!-- Pizza centrale avec menu circulaire -->
+			<div class="pizza-section">	
+			
+				<svg width="1000" height="500" class="menu-circle">
+					<defs>
+						<path id="circlePath" d="M 100,500 a 400,400 0 1,1 800,90" />
+					</defs>
+					<text class="menu-item selected" id="pepperoni">
+						<textPath href="#circlePath" startOffset="0%">
+							PEPPERONI
+						</textPath>
+					</text>
+					<text class="menu-item" id="spinach">
+						<textPath href="#circlePath" startOffset="14%">
+							SPINACH
+						</textPath>
+					</text>
+					<text class="menu-item" id="paneer">
+						<textPath href="#circlePath" startOffset="28%">
+							PANEER
+						</textPath>
+					</text>
+					<text class="menu-item" id="margherita">
+						<textPath href="#circlePath" startOffset="42%">
+							MARGHERITA
+						</textPath>
+					</text>
+					<text class="menu-item" id="veggie">
+						<textPath href="#circlePath" startOffset="56%">
+							VEGGIE
+						</textPath>
+					</text>
+					<text class="menu-item" id="bbqchicken">
+						<textPath href="#circlePath" startOffset="70%">
+							BBQ CHICKEN
+						</textPath>
+					</text>
+					<text class="menu-item" id="hawaiian">
+						<textPath href="#circlePath" startOffset="84%">
+							HAWAIIAN
+						</textPath>
+					</text>
+				</svg>	
+
+				<!-- Pizza (demi-cercle) -->
+				<div class="pizza-container">
+					<img src="images/pizza1.png" alt="Pizza" class="pizza-image rotatein">
+				</div>
+
+				<!-- Cercle blanc de fond -->
+				<div class="pizza-circle-bg"></div>
+
+			</div>
+			
+		</div>
+		
+		<div class="lines">
+			<div class="big-line"></div>
+			<div class="small-line"></div>
+			<div class="big-line"></div>
+		</div>
+		
+		<div class="footer">
+			<div class="left content">
+				<p class="contact">Contact Us to Get your Delicious Pizza. Share It With Your Friends and Give them some Pleasure. Don't Miss It !</p>
+			</div>
+			<div class="content">
+				<img src="images/pizza.png" class="logo" />
+				<h1 class="brand">Pizza Stacy</h1>
+			</div>
+		</div>
+		
+		<div class="double-lines">
+			<div class="line"></div>
+			<div class="line"></div>
+		</div>
+		
+	</div>
+
+<script language="javascript" type="text/javascript" src="pizzeria.js"></script>
+</body>
+</html>
